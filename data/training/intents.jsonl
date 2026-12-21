@@ -1,0 +1,215 @@
+{"text": "I see the same purchase listed two times on my account", "label": "duplicate_charge"}
+{"text": "my coffee got billed twice this morning", "label": "duplicate_charge"}
+{"text": "they took payment two times for a single order", "label": "duplicate_charge"}
+{"text": "there are 2 identical debits from the store", "label": "duplicate_charge"}
+{"text": "I paid once but the money left my account twice", "label": "duplicate_charge"}
+{"text": "the shop processed my card twice by mistake", "label": "duplicate_charge"}
+{"text": "duplicate transaction on my statement please remove one", "label": "duplicate_charge"}
+{"text": "looks like the payment went through more than once", "label": "duplicate_charge"}
+{"text": "I've been double billed for my dinner", "label": "duplicate_charge"}
+{"text": "same charge appears twice, same amount, same time", "label": "duplicate_charge"}
+{"text": "my card was charged two times for one ticket", "label": "duplicate_charge"}
+{"text": "the merchant ran my card again after the first one worked", "label": "duplicate_charge"}
+{"text": "got charged 2 times for the same thing", "label": "duplicate_charge"}
+{"text": "one purchase, two charges", "label": "duplicate_charge"}
+{"text": "why are there two payments for one meal", "label": "duplicate_charge"}
+{"text": "the terminal declined then charged me twice", "label": "duplicate_charge"}
+{"text": "I was billed again for an order I already paid", "label": "duplicate_charge"}
+{"text": "a repeat charge for the exact same amount showed up", "label": "duplicate_charge"}
+{"text": "the store took the money a second time", "label": "duplicate_charge"}
+{"text": "please refund the extra identical payment", "label": "duplicate_charge"}
+{"text": "my app shows the payment twice", "label": "duplicate_charge"}
+{"text": "charged double at the petrol station", "label": "duplicate_charge"}
+{"text": "two of the same transaction on my card yesterday", "label": "duplicate_charge"}
+{"text": "I think the order went through twice", "label": "duplicate_charge"}
+{"text": "the subscription box billed me twice this month for one box", "label": "duplicate_charge"}
+{"text": "they charged my card multiple times for one purchase", "label": "duplicate_charge"}
+{"text": "there's an extra copy of the same charge", "label": "duplicate_charge"}
+{"text": "same merchant same amount two times within an hour", "label": "duplicate_charge"}
+{"text": "I only bought one item but see two charges", "label": "duplicate_charge"}
+{"text": "billed twice for the same taxi ride", "label": "duplicate_charge"}
+{"text": "my payment was duplicated", "label": "duplicate_charge"}
+{"text": "I got hit with the same charge twice", "label": "duplicate_charge"}
+{"text": "paid for groceries and it debited twice", "label": "duplicate_charge"}
+{"text": "the restaurant swiped my card twice", "label": "duplicate_charge"}
+{"text": "two charges for one hotel night", "label": "duplicate_charge"}
+{"text": "seeing a double debit for one online order", "label": "duplicate_charge"}
+{"text": "I was charged again for the same thing today", "label": "duplicate_charge"}
+{"text": "identical charges appear one after another", "label": "duplicate_charge"}
+{"text": "please reverse the duplicate debit", "label": "duplicate_charge"}
+{"text": "it charged me twice when I clicked pay", "label": "duplicate_charge"}
+{"text": "I have no clue what this charge is", "label": "unrecognized_transaction"}
+{"text": "this transaction is not mine", "label": "unrecognized_transaction"}
+{"text": "someone else made this payment", "label": "unrecognized_transaction"}
+{"text": "my card details were stolen and used online", "label": "unrecognized_transaction"}
+{"text": "I did not authorise this purchase", "label": "unrecognized_transaction"}
+{"text": "there is a payment I never made", "label": "unrecognized_transaction"}
+{"text": "I don't know this merchant at all", "label": "unrecognized_transaction"}
+{"text": "this is fraud, I didn't buy anything there", "label": "unrecognized_transaction"}
+{"text": "my card has been compromised", "label": "unrecognized_transaction"}
+{"text": "I never shopped at this place", "label": "unrecognized_transaction"}
+{"text": "a payment showed up that I don't recognize", "label": "unrecognized_transaction"}
+{"text": "I didn't make this transaction, please investigate", "label": "unrecognized_transaction"}
+{"text": "somebody used my card without permission", "label": "unrecognized_transaction"}
+{"text": "I think my card was skimmed", "label": "unrecognized_transaction"}
+{"text": "there's a purchase in another country but I've never been there", "label": "unrecognized_transaction"}
+{"text": "I was not the one who made this charge", "label": "unrecognized_transaction"}
+{"text": "this looks like a scam payment", "label": "unrecognized_transaction"}
+{"text": "my account was hacked and money taken", "label": "unrecognized_transaction"}
+{"text": "unknown charge on my card", "label": "unrecognized_transaction"}
+{"text": "I didn't spend this money", "label": "unrecognized_transaction"}
+{"text": "who is this company, I never paid them", "label": "unrecognized_transaction"}
+{"text": "I don't remember buying anything from them", "label": "unrecognized_transaction"}
+{"text": "a strange transaction appeared overnight", "label": "unrecognized_transaction"}
+{"text": "my card is in my wallet but there's an online charge I didn't do", "label": "unrecognized_transaction"}
+{"text": "please block my card, there are charges I don't know", "label": "unrecognized_transaction"}
+{"text": "fraudulent payment on my account", "label": "unrecognized_transaction"}
+{"text": "I received an alert for a purchase I did not make", "label": "unrecognized_transaction"}
+{"text": "this charge is unauthorised", "label": "unrecognized_transaction"}
+{"text": "none of my family made this purchase", "label": "unrecognized_transaction"}
+{"text": "a charge from overseas that isn't me", "label": "unrecognized_transaction"}
+{"text": "I lost my card and now there's a payment", "label": "unrecognized_transaction"}
+{"text": "I've never heard of this shop", "label": "unrecognized_transaction"}
+{"text": "my phone was stolen and a payment went out", "label": "unrecognized_transaction"}
+{"text": "this debit was made without my consent", "label": "unrecognized_transaction"}
+{"text": "I don't recognise the name on this payment", "label": "unrecognized_transaction"}
+{"text": "there's an odd charge I can't explain", "label": "unrecognized_transaction"}
+{"text": "not my purchase", "label": "unrecognized_transaction"}
+{"text": "an unknown website charged my card", "label": "unrecognized_transaction"}
+{"text": "my card was cloned", "label": "unrecognized_transaction"}
+{"text": "mystery charge on my statement", "label": "unrecognized_transaction"}
+{"text": "I ended my membership but they still take money", "label": "subscription_cancelled"}
+{"text": "I cancelled the service and was charged again", "label": "subscription_cancelled"}
+{"text": "my plan was cancelled yet the fee came out", "label": "subscription_cancelled"}
+{"text": "I unsubscribed but they keep billing me", "label": "subscription_cancelled"}
+{"text": "they renewed my subscription after I cancelled", "label": "subscription_cancelled"}
+{"text": "I closed my account with them and they charged me", "label": "subscription_cancelled"}
+{"text": "still paying for a streaming service I cancelled", "label": "subscription_cancelled"}
+{"text": "the gym keeps charging after I quit", "label": "subscription_cancelled"}
+{"text": "I stopped my subscription last month but got billed", "label": "subscription_cancelled"}
+{"text": "auto renewal charged me even though I turned it off", "label": "subscription_cancelled"}
+{"text": "I terminated the contract and they still debit me", "label": "subscription_cancelled"}
+{"text": "the app subscription charged me after cancellation", "label": "subscription_cancelled"}
+{"text": "I cancelled my trial before it ended but was charged", "label": "subscription_cancelled"}
+{"text": "monthly fee taken after I cancelled", "label": "subscription_cancelled"}
+{"text": "recurring payment continued after I cancelled it", "label": "subscription_cancelled"}
+{"text": "they won't stop charging my card after cancellation", "label": "subscription_cancelled"}
+{"text": "I left the membership and they charged anyway", "label": "subscription_cancelled"}
+{"text": "my cancelled plan renewed automatically", "label": "subscription_cancelled"}
+{"text": "I opted out but the recurring charge came through", "label": "subscription_cancelled"}
+{"text": "charged for another month after cancelling", "label": "subscription_cancelled"}
+{"text": "I asked them to cancel and they billed me again", "label": "subscription_cancelled"}
+{"text": "the software licence renewed even though I cancelled", "label": "subscription_cancelled"}
+{"text": "I deleted my account but they still charge me", "label": "subscription_cancelled"}
+{"text": "they keep taking the monthly payment after I ended it", "label": "subscription_cancelled"}
+{"text": "cancelled the magazine subscription but still charged", "label": "subscription_cancelled"}
+{"text": "I turned off auto renew but was charged", "label": "subscription_cancelled"}
+{"text": "my membership was ended but payment still taken", "label": "subscription_cancelled"}
+{"text": "I cancelled online and got a confirmation, still charged", "label": "subscription_cancelled"}
+{"text": "they charged me a renewal I didn't want after cancelling", "label": "subscription_cancelled"}
+{"text": "the recurring charge should have stopped", "label": "subscription_cancelled"}
+{"text": "I quit the service weeks ago and still billed", "label": "subscription_cancelled"}
+{"text": "I ended the plan and they charged the annual fee", "label": "subscription_cancelled"}
+{"text": "the yearly renewal happened after I cancelled", "label": "subscription_cancelled"}
+{"text": "still being debited after cancelling my membership", "label": "subscription_cancelled"}
+{"text": "I cancelled the direct subscription, why the charge", "label": "subscription_cancelled"}
+{"text": "my order never came", "label": "item_not_received"}
+{"text": "the parcel didn't arrive", "label": "item_not_received"}
+{"text": "I paid but never got the goods", "label": "item_not_received"}
+{"text": "the item hasn't been delivered", "label": "item_not_received"}
+{"text": "nothing has turned up yet", "label": "item_not_received"}
+{"text": "I'm still waiting for my delivery", "label": "item_not_received"}
+{"text": "the package was never delivered", "label": "item_not_received"}
+{"text": "I never received what I ordered", "label": "item_not_received"}
+{"text": "the seller didn't send my item", "label": "item_not_received"}
+{"text": "the courier never delivered my parcel", "label": "item_not_received"}
+{"text": "I paid for the concert tickets but never got them", "label": "item_not_received"}
+{"text": "the product didn't show up", "label": "item_not_received"}
+{"text": "order missing, never arrived", "label": "item_not_received"}
+{"text": "the delivery never happened", "label": "item_not_received"}
+{"text": "they took my money and sent nothing", "label": "item_not_received"}
+{"text": "my online order is weeks late and not here", "label": "item_not_received"}
+{"text": "tracking hasn't moved and I have nothing", "label": "item_not_received"}
+{"text": "the goods were never shipped", "label": "item_not_received"}
+{"text": "I didn't receive the service I paid for", "label": "item_not_received"}
+{"text": "I paid a deposit and the work was never done", "label": "item_not_received"}
+{"text": "the shop never dispatched my order", "label": "item_not_received"}
+{"text": "my item is lost and never came", "label": "item_not_received"}
+{"text": "I ordered shoes that never arrived", "label": "item_not_received"}
+{"text": "the furniture was never delivered", "label": "item_not_received"}
+{"text": "no parcel has arrived at my address", "label": "item_not_received"}
+{"text": "the merchant never fulfilled my order", "label": "item_not_received"}
+{"text": "it says delivered but I have nothing", "label": "item_not_received"}
+{"text": "paid weeks ago, still no delivery", "label": "item_not_received"}
+{"text": "the gift I ordered never came", "label": "item_not_received"}
+{"text": "I'm owed an order that never showed", "label": "item_not_received"}
+{"text": "waiting for my package for a month", "label": "item_not_received"}
+{"text": "I never got the item I bought online", "label": "item_not_received"}
+{"text": "the seller won't ship my order", "label": "item_not_received"}
+{"text": "no sign of my delivery", "label": "item_not_received"}
+{"text": "the order didn't reach me", "label": "item_not_received"}
+{"text": "I was charged more than the price shown", "label": "wrong_amount"}
+{"text": "the bill is higher than what I agreed", "label": "wrong_amount"}
+{"text": "they charged me the wrong amount", "label": "wrong_amount"}
+{"text": "the price was lower than what I was charged", "label": "wrong_amount"}
+{"text": "I got charged extra", "label": "wrong_amount"}
+{"text": "the amount taken is not what I approved", "label": "wrong_amount"}
+{"text": "they added fees I didn't agree to", "label": "wrong_amount"}
+{"text": "I was billed too much", "label": "wrong_amount"}
+{"text": "the total is more than the receipt", "label": "wrong_amount"}
+{"text": "charged more than the quote", "label": "wrong_amount"}
+{"text": "the menu price was lower than the charge", "label": "wrong_amount"}
+{"text": "I agreed to pay less than this", "label": "wrong_amount"}
+{"text": "they overcharged my card", "label": "wrong_amount"}
+{"text": "the final charge doesn't match the agreed price", "label": "wrong_amount"}
+{"text": "I approved a smaller amount", "label": "wrong_amount"}
+{"text": "there's an extra amount added to my bill", "label": "wrong_amount"}
+{"text": "I was charged above the advertised price", "label": "wrong_amount"}
+{"text": "the charge is bigger than it should be", "label": "wrong_amount"}
+{"text": "they took more money than the agreed total", "label": "wrong_amount"}
+{"text": "the hotel charged more than the booking price", "label": "wrong_amount"}
+{"text": "my receipt says less than my statement", "label": "wrong_amount"}
+{"text": "I paid the wrong price", "label": "wrong_amount"}
+{"text": "they billed me double the price", "label": "wrong_amount"}
+{"text": "the price went up after I paid", "label": "wrong_amount"}
+{"text": "charged a higher amount than displayed at checkout", "label": "wrong_amount"}
+{"text": "the taxi charged more than the fare estimate", "label": "wrong_amount"}
+{"text": "I was quoted less than I was charged", "label": "wrong_amount"}
+{"text": "the amount is incorrect", "label": "wrong_amount"}
+{"text": "the merchant inflated the price", "label": "wrong_amount"}
+{"text": "I expected to pay less", "label": "wrong_amount"}
+{"text": "charged the full price instead of the sale price", "label": "wrong_amount"}
+{"text": "the discount wasn't applied and I paid more", "label": "wrong_amount"}
+{"text": "they charged an amount I never agreed to", "label": "wrong_amount"}
+{"text": "the cost should be lower", "label": "wrong_amount"}
+{"text": "billed more than the estimate", "label": "wrong_amount"}
+{"text": "please look into this", "label": "other"}
+{"text": "I have a question about a payment", "label": "other"}
+{"text": "can you check my account", "label": "other"}
+{"text": "I need help with a transaction", "label": "other"}
+{"text": "call me back please", "label": "other"}
+{"text": "what is this", "label": "other"}
+{"text": "I want a refund", "label": "other"}
+{"text": "not happy", "label": "other"}
+{"text": "help", "label": "other"}
+{"text": "can someone review this", "label": "other"}
+{"text": "I need to talk to someone about this charge", "label": "other"}
+{"text": "please advise", "label": "other"}
+{"text": "something is wrong", "label": "other"}
+{"text": "can you explain this payment", "label": "other"}
+{"text": "I'd like to dispute this", "label": "other"}
+{"text": "please investigate", "label": "other"}
+{"text": "I have an issue with this one", "label": "other"}
+{"text": "I'm not sure about this charge", "label": "other"}
+{"text": "need assistance", "label": "other"}
+{"text": "can I get my money back", "label": "other"}
+{"text": "hello I need support", "label": "other"}
+{"text": "please check", "label": "other"}
+{"text": "I want to complain", "label": "other"}
+{"text": "can you help me with my card", "label": "other"}
+{"text": "this charge is a problem", "label": "other"}
+{"text": "I need more information about this", "label": "other"}
+{"text": "I'm unhappy with this transaction", "label": "other"}
+{"text": "please contact me", "label": "other"}
+{"text": "I have concerns about this payment", "label": "other"}
+{"text": "review needed", "label": "other"}

@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.pytest_cache/
+node_modules/
+models/
+backend/app/static/
+frontend/dist/
+.DS_Store
+.idea/
+.vscode/

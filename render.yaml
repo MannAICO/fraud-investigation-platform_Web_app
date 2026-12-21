@@ -1,0 +1,59 @@
+# Render Blueprint: New > Blueprint > pick this repo. Creates the web app and a PostgreSQL database
+# (Render Postgres supports pgvector; the first migration enables it).
+services:
+  - type: web
+    name: fraud-investigation-platform
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase: {name: fraud-db, property: connectionString}
+      - key: JWT_SECRET
+        generateValue: true
+      - key: PAN_HASH_KEY
+        generateValue: true
+      - key: MFA_ENCRYPTION_KEY     # encrypts two-factor secrets at rest
+        generateValue: true
+      # Two-factor sign-in is required for every staff role when DEMO_MODE=false. Override here if needed.
+      - key: MFA_REQUIRED_ROLES
+        sync: false
+      # Virus scanning: point CLAMAV_HOST at a ClamAV (clamd) service and set UPLOAD_SCAN=required.
+      # Render's free plan has no room for ClamAV, so uploads get the built-in checks and are marked "not scanned".
+      - key: CLAMAV_HOST
+        sync: false
+      - key: UPLOAD_SCAN
+        value: auto
+      # Portfolio demo: shows one-click demo logins on synthetic data. Set to "false" and fill
+      # ADMIN_EMAIL / ADMIN_PASSWORD for a real deployment.
+      - key: DEMO_MODE
+        value: "true"
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: PUBLIC_URL          # e.g. https://fraud-investigation-platform.onrender.com (used in email links)
+        sync: false
+      - key: OPENAI_API_KEY      # optional: switches on LLM mode
+        sync: false
+      - key: SMTP_HOST           # optional: real email delivery (otherwise messages stay in the outbox)
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: SMTP_FROM
+        sync: false
+      - key: EMAIL_REDIRECT_TO   # optional: in the demo, send every email to your own inbox
+        sync: false
+      - key: TWILIO_ACCOUNT_SID  # optional: real SMS
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_FROM
+        sync: false
+      - key: SMS_REDIRECT_TO     # demo mode only texts this number (never the synthetic customers)
+        sync: false
+databases:
+  - name: fraud-db
+    plan: free
