@@ -13,7 +13,7 @@ from sqlalchemy import text
 
 from . import __version__
 from .agents.graph import setup_checkpointer
-from .api.routers import accounts, casework, portal
+from .api.routers import accounts, casework, portal, rules
 from .api.routers.core import router
 from .config import settings
 from .db.session import engine
@@ -35,6 +35,7 @@ app.include_router(router)
 app.include_router(accounts.router)
 app.include_router(casework.router)
 app.include_router(portal.router)
+app.include_router(rules.router)
 
 
 @app.get("/health")

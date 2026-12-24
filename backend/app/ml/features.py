@@ -115,7 +115,7 @@ def load_frame(conn_or_engine, where: str = "", params: dict | None = None) -> p
     sql = f"""
         SELECT t.id, t.card_id, t.ts, t.amount::float AS amount, t.channel, t.country, t.device_id, t.ip_country,
                t.is_recurring, t.merchant_id, m.category, m.risk_level, c.home_country,
-               t.is_fraud, t.fraud_pattern
+               t.is_fraud, t.fraud_pattern, m.name AS merchant_name, c.id AS customer_id
         FROM transactions t
         JOIN merchants m ON m.id = t.merchant_id
         JOIN cards k ON k.id = t.card_id

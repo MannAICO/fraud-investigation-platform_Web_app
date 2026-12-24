@@ -2,7 +2,7 @@
 
 **An AI-assisted investigation platform for card disputes and fraud: a LangGraph agent gathers evidence, a machine-learning model scores fraud risk, RAG retrieves bank policy, and every case ends in a cited investigation report that a human analyst must approve.**
 
-**Live demo:** _add your Render URL here_ · **API docs:** `/docs` · Demo logins on the sign-in page (synthetic data only)
+**Live demo:** https://fraud-investigation-platform.onrender.com (free plan: the first visit after a quiet spell can take up to a minute to wake up) · **API docs:** `/docs` · Demo logins on the sign-in page (synthetic data only)
 
 ![Case workspace](docs/screenshots/case.png)
 
@@ -33,6 +33,7 @@ This platform automates the investigation and keeps a human in charge of the dec
 13. **Notifications**: in-app messages for customers and staff, email through SMTP and SMS through Twilio when configured. Without them, every message is kept in an admin outbox. Reserved test domains are never emailed, so synthetic customers can't reach a real inbox.
 14. **User management**: admins add staff or customer logins (invited by a one-time activation email), change roles, disable accounts and send resets. Forgot-password links are single-use and expire in 30 minutes; accounts lock for 15 minutes after 5 wrong passwords. Works on phones too (slide-in menu).
 15. **Two-factor sign-in**: authenticator-app codes (TOTP), set up by scanning a QR code. Required for every staff role outside demo mode; optional for customers. Secrets are encrypted, codes can't be reused, 8 one-time recovery codes are shown once and stored hashed, wrong codes count towards lockout, and admins can reset it for a lost phone.
+16. **Fraud rule tester (backtesting)**: before a bank switches on a new fraud rule (for example "online, abroad, over 500"), it replays past payments to show how much fraud the rule would catch, how many good customers it would wrongly block, how many alerts a day it creates for analysts, and what changes if it's added to the current model, broken down by fraud type with examples. The replay window lies in the period the model never trained on, so the comparison is fair. Every test is saved and audited. It's a sandbox: testing never changes live decisions.
 
 ## Architecture
 
@@ -122,9 +123,9 @@ Full breakdowns, confusion matrices and every failed case: [`evals/results/`](ev
 |---|---|---|---|
 | ![Portal](docs/screenshots/portal-home-mobile.png) | ![Answer](docs/screenshots/portal-answer-mobile.png) | ![Users](docs/screenshots/users.png) | ![Outbox](docs/screenshots/outbox.png) |
 
-| Two-factor setup (phone) | Virus blocked on upload (phone) |
-|---|---|
-| ![2FA](docs/screenshots/mfa-setup-mobile.png) | ![Virus](docs/screenshots/virus-blocked-mobile.png) |
+| Two-factor setup (phone) | Virus blocked on upload (phone) | Rule tester |
+|---|---|---|
+| ![2FA](docs/screenshots/mfa-setup-mobile.png) | ![Virus](docs/screenshots/virus-blocked-mobile.png) | ![Rule tester](docs/screenshots/rule-tester.png) |
 
 ## Run it
 
@@ -152,7 +153,7 @@ cd ../frontend && npm install && npm run dev   # UI on :5173
 **Tests and evaluation:**
 
 ```bash
-cd backend && pytest -q                                     # 45 unit + integration tests (uses a fraud_test database)
+cd backend && pytest -q                                     # 49 unit + integration tests (uses a fraud_test database)
 DATABASE_URL=... python -m scripts.bootstrap               # set up a separate eval database
 DATABASE_URL=... python ../evals/run_evals.py --split test # held-out evaluation
 python -m app.ml.train                                      # retrain the fraud model
@@ -190,6 +191,8 @@ python -m app.ml.train                                      # retrain the fraud 
 | `POST` | `/api/auth/forgot`, `/api/auth/reset`, `/api/auth/activate`, `/api/auth/change-password` | public / signed in | Passwords and activation |
 | `GET` `POST` | `/api/portal/me`, `/api/portal/transactions`, `/api/portal/disputes`, `/api/portal/disputes/{id}`, `/api/portal/disputes/{id}/answers` | customer | Customer portal, scoped to the signed-in customer |
 | `GET` | `/api/config` | public | Demo mode and upload limit for the sign-in page |
+| `GET` | `/api/rules/fields`, `/api/rules/tests`, `/api/rules/tests/{id}` | staff | Rule tester fields, presets and saved tests |
+| `POST` | `/api/rules/test` | analyst, admin | Backtest a proposed fraud rule (saved and audited) |
 
 ## Database schema
 
@@ -253,6 +256,7 @@ backend/
   app/
     agents/      graph.py (LangGraph), understanding.py, classifier.py, patterns.py, rules.py, followup.py (answer forms)
     ml/          features.py (leak-free), train.py (time split, model selection), predict.py (scoring + explanations)
+    rules/       tester.py (fraud rule backtesting against past payments)
     rag/         ingest.py, embeddings.py (local LSA / OpenAI), retriever.py (hybrid search, LangChain retriever)
     reports/     generator.py (template / LLM), grounding.py (hallucination checker)
     security/    auth.py (JWT, roles, PBKDF2), pii.py (masking + leak detection)
@@ -261,9 +265,10 @@ backend/
                  scanner.py (ClamAV + PDF active-content check), notifications.py (SMTP, Twilio, outbox)
     api/         REST routes: core, casework, accounts, portal
     db/          SQLAlchemy models
-  migrations/    Alembic: 0001 (pgvector, audit trigger), 0002 (portal, uploads, notifications, users), 0003 (2FA, virus scan)
+  migrations/    Alembic: 0001 (pgvector, audit trigger), 0002 (portal, uploads, notifications, users), 0003 (2FA, virus scan),
+                 0004 (rule tests)
   scripts/       bootstrap.py, load_data.py
-  tests/         45 tests against PostgreSQL: real SMTP and ClamAV (when running), fake OpenAI, Twilio and clamd servers
+  tests/         49 tests against PostgreSQL: real SMTP and ClamAV (when running), fake OpenAI, Twilio and clamd servers
 frontend/        React + TypeScript UI: staff workspace and customer portal, responsive
 data/            synthetic data generator, bank policies, classifier training set
 evals/           case builder, 197 labelled cases (dev + held-out test), runner, results

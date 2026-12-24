@@ -14,7 +14,19 @@ interface Detail extends Summary {
 }
 interface PTxn { id: string; date: string; amount: number; currency: string; merchant: string; category: string; channel: string; country: string; disputed: boolean; can_dispute: boolean }
 
-const STEP = ['open', 'pending_approval', 'awaiting_customer', 'closed']
+/** Progress steps. "Your reply" is ticked once the customer has answered (a re-run exists), shown as current
+ *  while we wait for them, and marked "not needed" if the case was decided without asking. */
+function steps(d: Summary): [string, string][] {
+  const replied = d.run_number > 1
+  const closed = d.status === 'closed'
+  const waiting = d.status === 'awaiting_customer'
+  return [
+    ['Received', 'done'],
+    ['Under review', closed || waiting || replied ? 'done' : 'now'],
+    [replied || waiting || !closed ? 'Your reply' : 'Your reply (not needed)', replied ? 'done' : waiting ? 'now' : closed ? 'skip' : ''],
+    ['Decided', closed ? 'done' : ''],
+  ]
+}
 
 function StatusPill({ s }: { s: Summary }) {
   const cls = s.status === 'awaiting_customer' ? 's-pending_approval' : s.status === 'closed' ? 's-approved' : 's-running'
@@ -132,7 +144,6 @@ export function PortalDispute() {
   useEffect(() => { load() }, [id])  // eslint-disable-line react-hooks/exhaustive-deps
   if (err) return <div className="err">{err}</div>
   if (!d) return <Empty>Loading…</Empty>
-  const step = STEP.indexOf(d.status)
   const open = d.items.filter(i => i.status !== 'received')
 
   return (
@@ -144,8 +155,7 @@ export function PortalDispute() {
       </div></div>
       {flash && <div className="banner ok">{flash}</div>}
       <ol className="steps">
-        {['Received', 'Under review', 'Your reply', 'Decided'].map((label, i) => (
-          <li key={label} className={i < step || d.status === 'closed' ? 'done' : i === step ? 'now' : ''}>{label}</li>))}
+        {steps(d).map(([label, state]) => <li key={label} className={state}>{label}</li>)}
       </ol>
       {d.outcome_text && <Card title="Decision"><p className="big-t">{d.outcome_text}</p>
         {d.messages[0] && <p className="muted">{d.messages[0].body}</p>}</Card>}

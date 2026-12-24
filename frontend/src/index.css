@@ -222,3 +222,24 @@ pre.mail { white-space: pre-wrap; font-family: inherit; background: #f8fafc; bor
 .qr { border: 1px solid var(--line); border-radius: 8px; padding: 6px; align-self: flex-start; background: #fff }
 code.key { display: block; margin-top: 6px; background: #f1f5f9; padding: 6px 8px; border-radius: 6px; word-break: break-all }
 .login-card .link { padding: 0 }
+
+/* --- rule tester --- */
+.cond { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; border: 1px solid var(--line); border-radius: 8px; padding: 8px }
+.cond > select:first-child { flex: 1 1 220px; min-width: 0 }
+.cond .op { width: auto } .cond .val { width: 110px }
+.cond .opts { display: flex; flex-wrap: wrap; gap: 4px 12px; flex-basis: 100% }
+.pitem.hist { width: 100%; background: none; border: 0; border-bottom: 1px solid var(--line); text-align: left; font: inherit; cursor: pointer }
+.pitem.hist:hover { background: #f8fbff }
+.v-good { background: #dcfce7; color: #166534 } .v-warn { background: #fff4d6; color: #8a5a00 }
+.v-bad { background: #fde2e1; color: #991b1b } .v-info { background: #eef2f7; color: #475569 }
+.banner.verdict { display: block } .banner.verdict.good { background: #dcfce7; color: #14532d }
+.banner.verdict.warn { background: #fff4d6; color: #713f12 } .banner.verdict.bad { background: #fde2e1; color: #7f1d1d }
+.banner.verdict.info { background: #eef2f7; color: #334155 }
+.stats.rt { grid-template-columns: repeat(4, 1fr) } .stats .badstat b { color: #b42318 }
+.tbl tr.em td { font-weight: 700; background: #f8fbff }
+.pat { margin-bottom: 10px } .pat-h { display: flex; justify-content: space-between }
+.pat-row { display: grid; grid-template-columns: 52px 1fr 32px; gap: 8px; align-items: center }
+.pat-row .bar { height: 8px; background: #eef2f7; border-radius: 99px; overflow: hidden }
+.pat-row .bar i { display: block; height: 100%; background: var(--accent) } .pat-row .bar.m i { background: #94a3b8 }
+.steps li.skip { color: #94a3b8 } .steps li.skip::before { content: "–"; background: #eef2f7; color: #94a3b8 }
+@media (max-width: 900px) { .stats.rt { grid-template-columns: 1fr 1fr } }

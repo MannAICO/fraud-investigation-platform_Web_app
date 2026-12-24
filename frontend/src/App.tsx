@@ -10,6 +10,7 @@ import Login from './pages/Login'
 import Metrics from './pages/Metrics'
 import NewDispute from './pages/NewDispute'
 import Outbox from './pages/Outbox'
+import RuleTester from './pages/RuleTester'
 import { PortalDispute, PortalHome, PortalNew } from './pages/Portal'
 import Users from './pages/Users'
 
@@ -63,6 +64,7 @@ function StaffLayout() {
     <NavLink to="/queue">Approval queue {pending > 0 && <em>{pending}</em>}</NavLink>
     <NavLink to="/waiting">Waiting for customer</NavLink>
     {role !== 'analyst' && <NavLink to="/audit">Audit log</NavLink>}
+    <NavLink to="/rules">Rule tester</NavLink>
     <NavLink to="/metrics">Model &amp; evaluation</NavLink>
     {role === 'admin' && <><div className="nav-sep">Admin</div><NavLink to="/users">Users</NavLink><NavLink to="/outbox">Email &amp; SMS outbox</NavLink></>}
     <div className="nav-sep" /><NavLink to="/account">Account</NavLink>
@@ -95,6 +97,7 @@ export default function App() {
         <Route path="/cases/:id" element={<CaseView />} />
         <Route path="/audit" element={<Audit />} />
         <Route path="/metrics" element={<Metrics />} />
+        <Route path="/rules" element={<RuleTester />} />
         <Route path="/users" element={<Users />} />
         <Route path="/outbox" element={<Outbox />} />
         <Route path="/account" element={<Account />} />

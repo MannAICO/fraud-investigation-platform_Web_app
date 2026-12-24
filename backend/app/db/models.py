@@ -275,3 +275,17 @@ class EvalRun(Base):
     mode: Mapped[str] = mapped_column(String(10))
     metrics: Mapped[dict[str, Any]] = mapped_column(JSONB)
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
+
+
+class RuleTest(Base):
+    """A saved backtest of a proposed fraud rule: who tested what, on which window, with what result."""
+    __tablename__ = "rule_tests"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    name: Mapped[str] = mapped_column(String(80))
+    rule: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    window_days: Mapped[int] = mapped_column(Integer)
+    model_version: Mapped[str] = mapped_column(String(40))
+    summary: Mapped[dict[str, Any]] = mapped_column(JSONB)       # headline numbers
+    result: Mapped[dict[str, Any]] = mapped_column(JSONB)        # full result, to reopen later
+    created_by: Mapped[str] = mapped_column(ForeignKey("users.id"))
+    created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
