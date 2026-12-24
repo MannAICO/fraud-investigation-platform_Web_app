@@ -84,7 +84,9 @@ export default function CaseView() {
               <div><span>Merchant</span><b>{txn.merchant}</b></div>
               <div><span>When</span><b>{txn.ts.slice(0, 16)} ({txn.age_days} days ago)</b></div>
               <div><span>Channel</span><b>{txn.channel} · {txn.country}{txn.ip_country ? ` · device in ${txn.ip_country}` : ''}</b></div>
-              <div><span>Card</span><b>•••• {txn.card_last4} ({txn.card_status})</b></div>
+              <div><span>Card</span><b>•••• {txn.card_last4} ({d.card_status_now ?? txn.card_status})</b>
+                {d.card_status_now && d.card_status_now !== txn.card_status &&
+                  <span className="small muted">was {txn.card_status} during the investigation</span>}</div>
             </div>) : <Empty>Transaction not found on this customer's account.</Empty>}
           {pat && (
             <>

@@ -26,6 +26,7 @@ export interface Investigation {
   trace: { step: string; ms: number; detail: string }[]
   evidence: Evidence[]
   missing_info: MissingItem[]
+  card_status_now: string | null
   dispute_status: string; run_number: number; is_latest: boolean; supplied: Record<string, any>
   runs: { investigation_id: string; run_number: number; status: string; recommendation: string; final_outcome: string | null; started_at: string }[]
   attachments: Attachment[]

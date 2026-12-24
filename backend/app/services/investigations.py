@@ -287,7 +287,11 @@ def detail(db: Session, investigation_id: str) -> dict[str, Any]:
     missing = db.execute(select(MissingInfo).where(MissingInfo.investigation_id == inv.id)).scalars().all()
     appr = db.execute(select(Approval, User).join(User, User.id == Approval.reviewer_id)
                       .where(Approval.investigation_id == inv.id)).first()
+    # live card status (the evidence keeps the status as it was during the investigation)
+    card_now = db.execute(select(Card.status).join(Transaction, Transaction.card_id == Card.id)
+                          .where(Transaction.id == d.transaction_id)).scalar_one_or_none()
     return {
+        "card_status_now": card_now,
         "investigation_id": inv.id, "dispute_id": d.id, "customer_id": d.customer_id, "transaction_id": d.transaction_id,
         "complaint_masked": d.complaint_masked, "priority": d.priority, "sla_due_at": d.sla_due_at.isoformat(),
         "status": inv.status, "reason": inv.reason, "reason_confidence": inv.reason_confidence,

@@ -78,6 +78,7 @@ def test_followup_answer_reruns_and_closes_loop(client, analyst):
                        json={"approve": True}).status_code == 409
     r = client.post(f"/api/investigations/{inv2}/decision", headers=analyst, json={"approve": True})
     assert r.json()["final_outcome"] == "MERCHANT_DISPUTE" and r.json()["dispute_status"] == "closed"
+    assert r.json()["card_status_now"] == "active"                    # merchant dispute doesn't block the card
     portal = client.get(f"/api/portal/disputes/{did}", headers=cu).json()
     assert portal["status"] == "closed" and portal["outcome"] == "MERCHANT_DISPUTE"
     subjects = [n["subject"] for n in client.get("/api/notifications", headers=cu).json()["items"]]

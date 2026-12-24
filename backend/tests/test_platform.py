@@ -54,6 +54,7 @@ def test_full_fraud_investigation_and_approval(client, analyst, auditor):
     r = client.post(f"/api/investigations/{inv}/decision", json={"approve": True, "note": "confirmed"}, headers=analyst)
     assert r.status_code == 200, r.text
     assert r.json()["status"] == "approved" and r.json()["approval"]["final_outcome"] == "FRAUD_CONFIRMED"
+    assert r.json()["card_status_now"] == "blocked"                    # the case page shows the live status
     db = SessionLocal()
     assert db.execute(select(Card.status).join(Transaction, Transaction.card_id == Card.id).where(Transaction.id == tid)).scalar() == "blocked"
     db.close()
