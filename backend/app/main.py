@@ -13,7 +13,8 @@ from sqlalchemy import text
 
 from . import __version__
 from .agents.graph import setup_checkpointer
-from .api.routers import accounts, casework, portal, rules
+from . import mcp_server
+from .api.routers import accounts, casework, mcp_keys, portal, rules
 from .api.routers.core import router
 from .config import settings
 from .db.session import engine
@@ -24,7 +25,8 @@ STATIC = Path(__file__).parent / "static"
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     setup_checkpointer()   # idempotent; must run before requests (see graph.setup_checkpointer)
-    yield
+    async with mcp_server.mcp.session_manager.run():   # the MCP endpoint at /mcp
+        yield
 
 
 app = FastAPI(title="Financial Dispute & Fraud Investigation Platform", version=__version__, lifespan=lifespan,
@@ -36,6 +38,8 @@ app.include_router(accounts.router)
 app.include_router(casework.router)
 app.include_router(portal.router)
 app.include_router(rules.router)
+app.include_router(mcp_keys.router)
+app.add_route("/mcp", mcp_server.endpoint, methods=["GET", "POST", "DELETE"], include_in_schema=False)
 
 
 @app.get("/health")

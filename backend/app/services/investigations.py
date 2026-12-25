@@ -13,8 +13,8 @@ from sqlalchemy.orm import Session
 from ..agents import followup
 from ..agents.graph import assert_masked, get_graph
 from ..config import settings
-from ..db.models import (Approval, Attachment, Card, Customer, Dispute, Evidence, Investigation, MissingInfo, Report,
-                         Transaction, User)
+from ..db.models import (AiSuggestion, Approval, Attachment, Card, Customer, Dispute, Evidence, Investigation, McpKey,
+                         MissingInfo, Report, Transaction, User)
 from ..db.session import session_scope
 from ..security.pii import mask_pii
 from . import attachments as att_svc, audit, notifications as notify
@@ -317,6 +317,13 @@ def detail(db: Session, investigation_id: str) -> dict[str, Any]:
         "report": None if not rep else {"content_md": rep.content_md, "claims": rep.claims, "grounding": rep.grounding,
                                         "grounding_score": rep.grounding_score, "model": rep.model,
                                         "prompt_version": rep.prompt_version},
+        "ai_suggestions": [{"id": s.id, "agree": s.agree, "outcome": s.outcome, "reasoning": s.reasoning,
+                            "by": u.name, "key_name": k.name, "created_at": s.created_at.isoformat()}
+                           for s, u, k in db.execute(select(AiSuggestion, User, McpKey)
+                                                     .join(User, User.id == AiSuggestion.created_by)
+                                                     .join(McpKey, McpKey.id == AiSuggestion.key_id)
+                                                     .where(AiSuggestion.investigation_id == inv.id)
+                                                     .order_by(AiSuggestion.created_at))],
         "approval": None if not appr else {"decision": appr[0].decision, "final_outcome": appr[0].final_outcome,
                                            "note": appr[0].note, "reviewer": appr[1].name,
                                            "decided_at": appr[0].decided_at.isoformat()},

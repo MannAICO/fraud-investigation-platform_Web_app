@@ -289,3 +289,31 @@ class RuleTest(Base):
     result: Mapped[dict[str, Any]] = mapped_column(JSONB)        # full result, to reopen later
     created_by: Mapped[str] = mapped_column(ForeignKey("users.id"))
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
+
+
+# --- AI assistant access (MCP) ----------------------------------------------------------------------
+class McpKey(Base):
+    """A personal access key that lets an AI assistant (Claude, via MCP) act as this staff user.
+    Only a SHA-256 hash is stored; the key itself is shown once when it is created."""
+    __tablename__ = "mcp_keys"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id"), index=True)
+    name: Mapped[str] = mapped_column(String(60))
+    prefix: Mapped[str] = mapped_column(String(16))                  # first characters, to recognise a key
+    key_hash: Mapped[str] = mapped_column(String(64), unique=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
+    last_used_at: Mapped[Optional[datetime]] = mapped_column(DateTime)
+    revoked_at: Mapped[Optional[datetime]] = mapped_column(DateTime)
+
+
+class AiSuggestion(Base):
+    """A decision suggested by an AI assistant through MCP. It changes nothing: an analyst still decides in the app."""
+    __tablename__ = "ai_suggestions"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    investigation_id: Mapped[str] = mapped_column(ForeignKey("investigations.id"), index=True)
+    agree: Mapped[bool] = mapped_column(Boolean)                     # agrees with the platform's recommendation?
+    outcome: Mapped[str] = mapped_column(String(30))                  # the outcome it suggests
+    reasoning: Mapped[str] = mapped_column(Text)
+    key_id: Mapped[int] = mapped_column(ForeignKey("mcp_keys.id"))
+    created_by: Mapped[str] = mapped_column(ForeignKey("users.id"))
+    created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())

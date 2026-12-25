@@ -244,10 +244,21 @@ function Decision({ d, onDone }: { d: Investigation; onDone: (d: Investigation) 
       <div className="rec-h"><Outcome value={d.approval.final_outcome} /><Status value={d.status} /></div>
       <p>{d.approval.decision === 'approve' ? 'Approved' : 'Rejected'} by <b>{d.approval.reviewer}</b> on {fmt.date(d.approval.decided_at)}.</p>
       {d.approval.note && <p className="quote">{d.approval.note}</p>}
+      {(d.ai_suggestions ?? []).length > 0 && <p className="tiny muted">The AI assistant had suggested: {d.ai_suggestions.map(sg => fmt.label(sg.outcome)).join(', ')}</p>}
     </Card>)
 
+  const pending = d.ai_suggestions ?? []
   return (
     <Card title="Analyst decision">
+      {pending.map(sg => (
+        <div key={sg.id} className="ai-sug">
+          <div className="small"><b>AI assistant suggests:</b> <Outcome value={sg.outcome} />{' '}
+            {sg.agree ? <span className="okt">agrees with the recommendation</span> : <span className="hot-t">disagrees with the recommendation</span>}</div>
+          <p className="small quote">{sg.reasoning}</p>
+          <div className="tiny muted">via MCP · {sg.key_name} · {sg.by} · {fmt.date(sg.created_at)} · a suggestion only, nothing has been applied</div>
+          {canDecide && !sg.agree && mode === 'idle' && (
+            <button className="link small" onClick={() => { setOutcome(sg.outcome); setMode('reject') }}>Use this outcome…</button>)}
+        </div>))}
       {!canDecide ? <p className="muted">Waiting for an analyst. Auditors can view but not decide.</p> : (
         <>
           <p className="small muted">Approving applies the recommendation{d.recommendation === 'FRAUD_CONFIRMED' ? ' and blocks the card' : ''}

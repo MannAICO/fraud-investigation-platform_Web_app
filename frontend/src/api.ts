@@ -32,7 +32,10 @@ export interface Investigation {
   attachments: Attachment[]
   report: null | { content_md: string; claims: Claim[]; grounding: any; grounding_score: number; model: string; prompt_version: string }
   approval: null | { decision: string; final_outcome: string; note: string | null; reviewer: string; decided_at: string }
+  ai_suggestions: AiSuggestion[]
 }
+export interface AiSuggestion { id: number; agree: boolean; outcome: string; reasoning: string; by: string; key_name: string; created_at: string }
+export interface McpKey { id: number; name: string; prefix: string; created_at: string; last_used_at: string | null; revoked: boolean }
 
 export interface ItemForm {
   label: string; kind: 'choice' | 'declaration' | 'amount' | 'file' | 'text' | 'transaction'

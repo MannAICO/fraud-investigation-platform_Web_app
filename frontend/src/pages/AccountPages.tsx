@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { api, appConfig, saveSession, session } from '../api'
+import AiAccess from '../components/AiAccess'
 import MfaSetup from '../components/MfaSetup'
 import { Card } from '../components/ui'
 
@@ -127,6 +128,7 @@ export function Account() {
         </form>
       </Card>
       <TwoFactor />
+      {s.user.role !== 'customer' && <AiAccess />}
     </>
   )
 }

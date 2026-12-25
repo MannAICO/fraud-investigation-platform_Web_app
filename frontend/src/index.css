@@ -243,3 +243,11 @@ code.key { display: block; margin-top: 6px; background: #f1f5f9; padding: 6px 8p
 .pat-row .bar i { display: block; height: 100%; background: var(--accent) } .pat-row .bar.m i { background: #94a3b8 }
 .steps li.skip { color: #94a3b8 } .steps li.skip::before { content: "–"; background: #eef2f7; color: #94a3b8 }
 @media (max-width: 900px) { .stats.rt { grid-template-columns: 1fr 1fr } }
+
+/* AI assistant (MCP) */
+.keybox { display: flex; gap: 8px; align-items: flex-start; margin: 4px 0 10px }
+.keybox code.key { flex: 1; margin-top: 0 }
+.form-row { display: flex; gap: 8px; margin: 8px 0 }
+.form-row input { flex: 1 }
+.ai-sug { border: 1px solid #c7d2fe; background: #eef2ff; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px }
+.ai-sug .quote { background: #fff }
