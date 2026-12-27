@@ -1,4 +1,4 @@
-"""MCP server: lets an AI assistant such as Claude work on fraud cases through the Model Context Protocol.
+"""MCP server: lets an AI assistant work on fraud cases through the Model Context Protocol.
 
 Human in the loop by design: the assistant can read cases, search the bank's policies and *suggest* a decision,
 but no tool here can approve, reject, block a card or refund. Only an analyst can do that, in the app.

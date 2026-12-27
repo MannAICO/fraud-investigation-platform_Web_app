@@ -1,4 +1,4 @@
-"""Personal access keys that connect an AI assistant (Claude, via MCP) to the platform."""
+"""Personal access keys that connect an AI assistant (via MCP) to the platform."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ STAFF = require("analyst", "auditor", "admin")
 
 
 class KeyIn(BaseModel):
-    name: str = Field("Claude", max_length=60)
+    name: str = Field("AI assistant", max_length=60)
 
 
 @router.get("/keys")

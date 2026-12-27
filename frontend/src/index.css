@@ -247,6 +247,7 @@ code.key { display: block; margin-top: 6px; background: #f1f5f9; padding: 6px 8p
 /* AI assistant (MCP) */
 .keybox { display: flex; gap: 8px; align-items: flex-start; margin: 4px 0 10px }
 .keybox code.key { flex: 1; margin-top: 0 }
+.keybox code.pre { white-space: pre-wrap }
 .form-row { display: flex; gap: 8px; margin: 8px 0 }
 .form-row input { flex: 1 }
 .ai-sug { border: 1px solid #c7d2fe; background: #eef2ff; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px }

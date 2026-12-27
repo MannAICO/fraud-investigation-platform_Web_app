@@ -293,7 +293,7 @@ class RuleTest(Base):
 
 # --- AI assistant access (MCP) ----------------------------------------------------------------------
 class McpKey(Base):
-    """A personal access key that lets an AI assistant (Claude, via MCP) act as this staff user.
+    """A personal access key that lets an AI assistant (via MCP) act as this staff user.
     Only a SHA-256 hash is stored; the key itself is shown once when it is created."""
     __tablename__ = "mcp_keys"
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)

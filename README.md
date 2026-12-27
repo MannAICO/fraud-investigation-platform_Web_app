@@ -34,7 +34,7 @@ This platform automates the investigation and keeps a human in charge of the dec
 14. **User management**: admins add staff or customer logins (invited by a one-time activation email), change roles, disable accounts and send resets. Forgot-password links are single-use and expire in 30 minutes; accounts lock for 15 minutes after 5 wrong passwords. Works on phones too (slide-in menu).
 15. **Two-factor sign-in**: authenticator-app codes (TOTP), set up by scanning a QR code. Required for every staff role outside demo mode; optional for customers. Secrets are encrypted, codes can't be reused, 8 one-time recovery codes are shown once and stored hashed, wrong codes count towards lockout, and admins can reset it for a lost phone.
 16. **Fraud rule tester (backtesting)**: before a bank switches on a new fraud rule (for example "online, abroad, over 500"), it replays past payments to show how much fraud the rule would catch, how many good customers it would wrongly block, how many alerts a day it creates for analysts, and what changes if it's added to the current model, broken down by fraud type with examples. The replay window lies in the period the model never trained on, so the comparison is fair. Every test is saved and audited. It's a sandbox: testing never changes live decisions.
-17. **AI assistant access over MCP (human in the loop)**: an MCP server at `/mcp` lets Claude or any other MCP client work on cases: list the queue, open a case (evidence, fraud score, cited report), search the bank's policies and see model stats. It can **suggest** a decision with its reasoning, which appears on the case page for the analyst, but no tool can approve, reject, block a card or refund: only a person can, in the app. Each analyst creates personal access keys on the Account page (stored as SHA-256 hashes, revocable, at most 5); auditor keys are read-only. Customer names, emails, phone and card numbers are masked before anything leaves the platform, and every case opened and every suggestion is written to the audit log.
+17. **AI assistant access over MCP (human in the loop)**: an MCP server at `/mcp` lets any MCP client work on cases: list the queue, open a case (evidence, fraud score, cited report), search the bank's policies and see model stats. It can **suggest** a decision with its reasoning, which appears on the case page for the analyst, but no tool can approve, reject, block a card or refund: only a person can, in the app. Each analyst creates personal access keys on the Account page (stored as SHA-256 hashes, revocable, at most 5); auditor keys are read-only. Customer names, emails, phone and card numbers are masked before anything leaves the platform, and every case opened and every suggestion is written to the audit log.
 
 ## Architecture
 
@@ -164,16 +164,24 @@ DATABASE_URL=... python ../evals/run_evals.py --split test # held-out evaluation
 python -m app.ml.train                                      # retrain the fraud model
 ```
 
-## Connect Claude (MCP)
+## Connect an AI assistant (MCP)
 
 1. Sign in as an analyst and open **Account → AI assistant (MCP)**. Create a key and copy it (it's shown once).
-2. Add the server to your MCP client. For Claude Code:
-   ```bash
-   claude mcp add --transport http fraud-platform http://localhost:8000/mcp --header "Authorization: Bearer fipk_..."
+2. Add the server to your MCP client. Many clients use a config file like this (field names can differ a little):
+   ```json
+   {
+     "mcpServers": {
+       "fraud-platform": {
+         "type": "http",
+         "url": "http://localhost:8000/mcp",
+         "headers": { "Authorization": "Bearer fipk_..." }
+       }
+     }
+   }
    ```
    Any client that supports Streamable HTTP works: send the key as `Authorization: Bearer fipk_...`.
 3. Ask things like *"Which cases are waiting for approval?"*, *"Investigate DSP-DD004E3F and tell me if you agree with the recommendation"*.
-   Claude can save a suggestion; you approve or reject on the case page.
+   The assistant can save a suggestion; you approve or reject on the case page.
 
 | Tool | What it does |
 |---|---|
