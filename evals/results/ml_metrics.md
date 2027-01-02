@@ -1,6 +1,6 @@
 # Fraud model results
 
-Chosen model: **gradient_boosting** (`fraud-gr-202612251027`), chosen on validation PR-AUC. Threshold 0.9016 (best F1 on validation).
+Chosen model: **gradient_boosting** (`fraud-gr-202701022318`), chosen on validation PR-AUC. Threshold 0.9016 (best F1 on validation).
 
 Time-based split: train on the first 60% of the period, validate on the next 20%, test on the last 20%.
 

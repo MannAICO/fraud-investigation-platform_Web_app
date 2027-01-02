@@ -158,7 +158,7 @@ cd ../frontend && npm install && npm run dev   # UI on :5173
 **Tests and evaluation:**
 
 ```bash
-cd backend && pytest -q                                     # 54 unit + integration tests (uses a fraud_test database)
+cd backend && pytest -q                                     # 55 unit + integration tests (uses a fraud_test database)
 DATABASE_URL=... python -m scripts.bootstrap               # set up a separate eval database
 DATABASE_URL=... python ../evals/run_evals.py --split test # held-out evaluation
 python -m app.ml.train                                      # retrain the fraud model
@@ -304,7 +304,7 @@ backend/
   migrations/    Alembic: 0001 (pgvector, audit trigger), 0002 (portal, uploads, notifications, users), 0003 (2FA, virus scan),
                  0004 (rule tests), 0005 (MCP keys, AI suggestions)
   scripts/       bootstrap.py, load_data.py
-  tests/         54 tests against PostgreSQL: real SMTP and ClamAV (when running), fake OpenAI, Twilio and clamd servers
+  tests/         55 tests against PostgreSQL: real SMTP and ClamAV (when running), fake OpenAI, Twilio and clamd servers
 frontend/        React + TypeScript UI: staff workspace and customer portal, responsive
 data/            synthetic data generator, bank policies, classifier training set
 evals/           case builder, 197 labelled cases (dev + held-out test), runner, results

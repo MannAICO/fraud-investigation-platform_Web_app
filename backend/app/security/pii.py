@@ -10,6 +10,8 @@ CARD = re.compile(r"(?<![\w-])(?:\d[ -]?){12,18}\d\b")
 # phone numbers: optional +country code, then at least 9 more digits with separators
 PHONE = re.compile(r"(?<![\w-])(?:\+\d{1,3}[ -]?)?(?:\(?\d{2,5}\)?[ -]?){2,4}\d{3,5}\b")
 # The (?<![\w-]) guards stop ids like "fraud-gr-202612191855" or "TXN-000123" counting as numbers.
+# The report's evidence index shows the first 12 characters of each SHA-256. A few of them are digits only.
+FINGERPRINT = re.compile(r"`[0-9a-f]{12}…`")
 
 
 def _digits(s: str) -> int:
@@ -54,6 +56,7 @@ def mask_pii(text: str, names: list[str] | None = None) -> tuple[str, dict[str, 
 
 def contains_pii(text: str, names: list[str] | None = None) -> bool:
     """True if any unmasked personal data is still present."""
+    text = FINGERPRINT.sub("", text)
     if EMAIL.search(text):
         return True
     if any(_digits(m.group()) >= 13 for m in CARD.finditer(text)):

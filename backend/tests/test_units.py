@@ -87,3 +87,11 @@ def test_password_hashing():
     h = hash_password("s3cret!")
     assert verify_password("s3cret!", h) and not verify_password("wrong", h)
     assert h != hash_password("s3cret!")   # salted
+
+
+def test_an_evidence_fingerprint_is_not_a_phone_number():
+    from app.security.pii import contains_pii
+    row = "| E1 | Customer statement | dispute:DSP-1 | `{}` |"
+    assert not contains_pii(row.format("904566123456…"))          # the start of a SHA-256 can be digits only
+    assert contains_pii(row.format("919320089998"))                # a phone number there is still found
+    assert contains_pii("Call me on +91 9320089998. `904566123456…`")
